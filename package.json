@@ -1,0 +1,15 @@
+{
+  "name": "eternia-ai-builder",
+  "version": "2.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Site da Eternia Software House com construtor de páginas e assistente de IA.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check builder-assets/builder.js && node --check builder-assets/renderer.js && node --check builder-assets/templates.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

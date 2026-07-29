@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Eternia Builder — crie uma página profissional pelo navegador e baixe o site pronto.">
+  <title>Eternia Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo-eternia-web.png">
+  <link rel="stylesheet" href="builder-assets/builder.css">
+</head>
+<body>
+  <header class="builder-header">
+    <a class="builder-brand" href="index.html" aria-label="Voltar para Eternia">
+      <img src="logo-eternia-web.png" alt="Eternia Software House">
+      <span>Builder</span>
+    </a>
+    <div class="builder-header-actions">
+      <div class="builder-language" role="group" aria-label="Idioma do construtor">
+        <button type="button" data-ui-lang="pt" class="active">PT</button>
+        <button type="button" data-ui-lang="en">EN</button>
+        <button type="button" data-ui-lang="es">ES</button>
+      </div>
+      <div class="history-actions desktop-only" role="group" aria-label="Histórico"><button class="icon-button" id="undoBtn" type="button" title="Desfazer" aria-label="Desfazer">↶</button><button class="icon-button" id="redoBtn" type="button" title="Refazer" aria-label="Refazer">↷</button></div>
+      <button class="button ai-launch" id="aiToggle" type="button"><span>✦</span><span data-i18n="ai.open">Assistente IA</span></button>
+      <button class="button ghost desktop-only" id="resetBtn" type="button" data-i18n="actions.restart">Recomeçar</button>
+      <button class="button primary" id="quickExport" type="button" data-i18n="actions.download">Baixar site</button>
+    </div>
+  </header>
+
+  <div class="builder-layout">
+    <main class="editor" id="editor">
+      <div class="progress" id="progress" aria-label="Progresso"><i class="active"></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <section class="step-panel active" data-step="0">
+        <div class="step-head">
+          <span data-i18n="step1.label">Etapa 1 de 6</span>
+          <h1 data-i18n="step1.title">Qual é o seu negócio?</h1>
+          <p data-i18n="step1.text">Escolha o modelo mais próximo. Você poderá alterar todo o conteúdo depois.</p>
+        </div>
+        <div class="business-grid" id="businessGrid"></div>
+        <div class="panel-card form-card">
+          <h2 data-i18n="fields.objectiveTitle">Objetivo principal</h2>
+          <div class="field">
+            <label for="objective" data-i18n="fields.objective">O que o visitante deve fazer?</label>
+            <select id="objective"></select>
+          </div>
+          <div class="field">
+            <label for="siteLanguage" data-i18n="fields.siteLanguage">Idioma do site gerado</label>
+            <select id="siteLanguage">
+              <option value="pt">Português</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step="1">
+        <div class="step-head">
+          <span data-i18n="step2.label">Etapa 2 de 6</span>
+          <h1 data-i18n="step2.title">Identidade da marca.</h1>
+          <p data-i18n="step2.text">Defina nome, mensagem, cores e imagens. A prévia muda automaticamente.</p>
+        </div>
+        <div class="panel-card form-card">
+          <h2 data-i18n="identity.main">Informações principais</h2>
+          <div class="field"><label for="name" data-i18n="fields.companyName">Nome da empresa</label><input id="name" data-i18n-placeholder="placeholders.companyName" placeholder="Nome do negócio"></div>
+          <div class="field"><label for="tagline" data-i18n="fields.tagline">Frase principal</label><input id="tagline" data-i18n-placeholder="placeholders.tagline" placeholder="Uma frase curta e forte"></div>
+          <div class="field"><label for="description" data-i18n="fields.description">Descrição</label><textarea id="description" data-i18n-placeholder="placeholders.description" placeholder="Explique o principal benefício"></textarea></div>
+          <div class="upload-row">
+            <div class="upload-preview logo-preview" id="logoPreview"><span>Logo</span></div>
+            <div class="field upload-field"><label for="logoFile" data-i18n="fields.logo">Logotipo</label><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml"><small data-i18n="hints.logo">PNG, JPG, WebP ou SVG. Prefira fundo transparente.</small></div>
+          </div>
+          <div class="upload-row">
+            <div class="upload-preview hero-preview" id="heroPreview"><span data-i18n="fields.heroImage">Imagem principal</span></div>
+            <div class="field upload-field"><label for="heroFile" data-i18n="fields.heroImage">Imagem principal</label><input type="file" id="heroFile" accept="image/png,image/jpeg,image/webp"><small data-i18n="hints.hero">Opcional. Será comprimida para deixar o site mais leve.</small></div>
+          </div>
+        </div>
+        <div class="panel-card form-card">
+          <h2 data-i18n="identity.colors">Cores e estilo</h2>
+          <div class="palette-grid" id="paletteGrid"></div>
+          <div class="grid-2 color-fields">
+            <div class="field"><label for="primary" data-i18n="fields.primaryColor">Cor principal</label><input id="primary" type="color"></div>
+            <div class="field"><label for="accent" data-i18n="fields.accentColor">Cor de destaque</label><input id="accent" type="color"></div>
+          </div>
+          <div class="field"><label for="visualStyle" data-i18n="fields.visualStyle">Estilo visual</label><select id="visualStyle"></select></div>
+          <div class="advanced-design">
+            <div class="advanced-title"><strong data-i18n="design.advanced">Personalização avançada</strong><span data-i18n="design.aiHint">A IA também pode alterar estas opções.</span></div>
+            <div class="grid-2">
+              <div class="field"><label for="fontFamily" data-i18n="design.font">Fonte</label><select id="fontFamily"></select></div>
+              <div class="field"><label for="sectionSpacing" data-i18n="design.spacing">Espaçamento</label><select id="sectionSpacing"></select></div>
+              <div class="field"><label for="heroAlign" data-i18n="design.heroAlign">Alinhamento do destaque</label><select id="heroAlign"></select></div>
+              <div class="field"><label for="cardStyle" data-i18n="design.cards">Estilo dos cards</label><select id="cardStyle"></select></div>
+              <div class="field"><label for="buttonStyle" data-i18n="design.buttons">Estilo dos botões</label><select id="buttonStyle"></select></div>
+              <div class="field"><label for="headerStyle" data-i18n="design.header">Cabeçalho</label><select id="headerStyle"></select></div>
+            </div>
+            <div class="field range-field"><label for="radius"><span data-i18n="design.radius">Arredondamento</span><b id="radiusValue">18px</b></label><input id="radius" type="range" min="0" max="36" step="1"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step="2">
+        <div class="step-head">
+          <span data-i18n="step3.label">Etapa 3 de 6</span>
+          <h1 data-i18n="step3.title">Contato e localização.</h1>
+          <p data-i18n="step3.text">Essas informações conectam o visitante diretamente ao negócio.</p>
+        </div>
+        <div class="panel-card form-card">
+          <div class="field"><label for="whatsapp" data-i18n="fields.whatsapp">WhatsApp com país e DDD</label><input id="whatsapp" inputmode="tel" placeholder="5545999999999"><small data-i18n="hints.whatsapp">Exemplo brasileiro: 5545999999999.</small></div>
+          <div class="grid-2"><div class="field"><label for="instagram">Instagram</label><input id="instagram" placeholder="@empresa"></div><div class="field"><label for="email" data-i18n="fields.email">E-mail</label><input id="email" type="email" placeholder="contato@empresa.com"></div></div>
+          <div class="field"><label for="address" data-i18n="fields.address">Endereço ou cidade</label><input id="address" data-i18n-placeholder="placeholders.address" placeholder="Rua, número, cidade"></div>
+          <div class="field"><label for="hours" data-i18n="fields.hours">Horários</label><input id="hours" data-i18n-placeholder="placeholders.hours" placeholder="Seg a sáb, 9h às 19h"></div>
+          <div class="field"><label for="cta" data-i18n="fields.cta">Texto do botão principal</label><input id="cta" data-i18n-placeholder="placeholders.cta" placeholder="Falar no WhatsApp"></div>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step="3">
+        <div class="step-head">
+          <span data-i18n="step4.label">Etapa 4 de 6</span>
+          <h1 data-i18n="step4.title">Produtos ou serviços.</h1>
+          <p data-i18n="step4.text">Cadastre opções claras para o visitante decidir rapidamente.</p>
+        </div>
+        <div class="items" id="items"></div>
+        <button class="button secondary full" id="addItem" type="button" data-i18n="actions.addItem">+ Adicionar item</button>
+        <div class="panel-card form-card">
+          <h2 data-i18n="catalog.texts">Textos da seção</h2>
+          <div class="field"><label for="catalogTitle" data-i18n="fields.catalogTitle">Título</label><input id="catalogTitle"></div>
+          <div class="field"><label for="catalogIntro" data-i18n="fields.catalogIntro">Introdução</label><textarea id="catalogIntro"></textarea></div>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step="4">
+        <div class="step-head">
+          <span data-i18n="step5.label">Etapa 5 de 6</span>
+          <h1 data-i18n="step5.title">Seções e imagens.</h1>
+          <p data-i18n="step5.text">Escolha o que aparece no site e adicione fotos reais do negócio.</p>
+        </div>
+        <div class="panel-card form-card">
+          <h2 data-i18n="sections.title">Seções do site</h2>
+          <div id="moduleToggles"></div>
+        </div>
+        <div class="panel-card form-card">
+          <div class="card-title-row"><div><h2 data-i18n="content.testimonials">Depoimentos</h2><p data-i18n="content.testimonialsHelp">Conteúdo editável criado manualmente ou pela IA.</p></div><button class="button secondary compact" id="addTestimonial" type="button" data-i18n="actions.addTestimonial">Adicionar</button></div>
+          <div class="advanced-list" id="testimonialsEditor"></div>
+        </div>
+        <div class="panel-card form-card">
+          <div class="card-title-row"><div><h2 data-i18n="content.faq">Perguntas frequentes</h2><p data-i18n="content.faqHelp">Respostas rápidas para reduzir dúvidas antes do contato.</p></div><button class="button secondary compact" id="addFaq" type="button" data-i18n="actions.addFaq">Adicionar</button></div>
+          <div class="advanced-list" id="faqEditor"></div>
+        </div>
+        <div class="panel-card form-card">
+          <h2 data-i18n="about.title">Texto institucional</h2>
+          <div class="field"><label for="aboutTitle" data-i18n="fields.aboutTitle">Título</label><input id="aboutTitle"></div>
+          <div class="field"><label for="aboutText" data-i18n="fields.aboutText">Sobre a empresa</label><textarea id="aboutText"></textarea></div>
+        </div>
+        <div class="panel-card form-card">
+          <div class="card-title-row"><div><h2 data-i18n="gallery.title">Galeria</h2><p data-i18n="gallery.help">Adicione até 6 fotos. Elas serão comprimidas no navegador.</p></div><label class="button secondary compact" for="galleryFiles" data-i18n="actions.addPhotos">Adicionar fotos</label></div>
+          <input class="sr-only" id="galleryFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+          <div class="gallery-editor" id="galleryEditor"></div>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step="5">
+        <div class="step-head">
+          <span data-i18n="step6.label">Etapa 6 de 6</span>
+          <h1 data-i18n="step6.title">Revise e gere o site.</h1>
+          <p data-i18n="step6.text">O resultado será um único arquivo HTML com textos, cores e imagens configurados.</p>
+        </div>
+        <div class="panel-card form-card">
+          <h2 data-i18n="checklist.title">Checklist</h2>
+          <div class="publish-check" id="checklist"></div>
+        </div>
+        <div class="panel-card form-card">
+          <h2 data-i18n="domain.title">Endereço futuro do site</h2>
+          <div class="field"><label for="publicUrl" data-i18n="fields.domain">Link ou domínio</label><input id="publicUrl" placeholder="https://seunegocio.com.br"><small data-i18n="domain.help">Usado apenas para gerar o QR Code.</small></div>
+          <div class="qr-area" id="qrArea"><img id="qrImage" width="180" height="180" alt="QR Code"><p data-i18n="domain.qrHint">Salve a imagem depois que o domínio estiver publicado.</p></div>
+          <button class="button secondary full" id="generateQr" type="button" data-i18n="actions.generateQr">Gerar QR Code</button>
+        </div>
+        <div class="panel-card form-card">
+          <h2 data-i18n="export.title">Arquivos do projeto</h2>
+          <div class="export-grid">
+            <button class="button primary" id="exportHtml" type="button" data-i18n="actions.downloadHtml">Baixar site pronto (.html)</button>
+            <button class="button secondary" id="exportJson" type="button" data-i18n="actions.saveProject">Salvar projeto (.json)</button>
+            <label class="button ghost" for="importJson" data-i18n="actions.importProject">Importar projeto</label><input class="sr-only" id="importJson" type="file" accept=".json,application/json">
+          </div>
+        </div>
+        <div class="notice" data-i18n="export.notice">O HTML funciona como site estático e pode ser publicado no GitHub Pages, Netlify ou Cloudflare Pages. Login, pagamentos, agenda em tempo real e banco de dados exigem backend.</div>
+      </section>
+
+      <div class="mobile-actions">
+        <button class="button secondary preview-btn" id="mobilePreview" type="button" aria-label="Ver prévia">◉</button>
+        <button class="button secondary" id="prevStep" type="button" data-i18n="actions.back">Voltar</button>
+        <button class="button primary" id="nextStep" type="button" data-i18n="actions.continue">Continuar</button>
+      </div>
+    </main>
+
+    <aside class="preview-pane">
+      <div class="preview-toolbar">
+        <div class="device-switch" role="group" aria-label="Tamanho da prévia">
+          <button class="active" type="button" data-preview-size="mobile" title="Mobile">▯</button>
+          <button type="button" data-preview-size="desktop" title="Desktop">▭</button>
+        </div>
+        <button id="refreshPreview" type="button" title="Atualizar">↻</button>
+        <button id="openPreview" type="button" title="Abrir em nova aba">↗</button>
+      </div>
+      <div class="preview-stage mobile" id="previewStage"><iframe id="previewFrame" title="Prévia do site"></iframe></div>
+    </aside>
+  </div>
+
+  <div class="ai-backdrop" id="aiBackdrop"></div>
+  <aside class="ai-drawer" id="aiDrawer" aria-hidden="true" aria-label="Assistente Eternia">
+    <div class="ai-head">
+      <div><span class="ai-kicker">ETERNIA AI</span><h2 data-i18n="ai.title">Assistente de criação</h2></div>
+      <button class="icon-button" id="aiClose" type="button" aria-label="Fechar">×</button>
+    </div>
+    <div class="ai-status"><i id="aiStatusDot"></i><span id="aiStatusText" data-i18n="ai.checking">Verificando conexão...</span></div>
+    <div class="ai-prompts" id="aiPrompts">
+      <button type="button" data-ai-prompt="minimal" data-i18n="ai.promptMinimal">Deixe mais minimalista</button>
+      <button type="button" data-ai-prompt="copy" data-i18n="ai.promptCopy">Melhore os textos</button>
+      <button type="button" data-ai-prompt="premium" data-i18n="ai.promptPremium">Deixe mais sofisticado</button>
+      <button type="button" data-ai-prompt="faq" data-i18n="ai.promptFaq">Crie perguntas frequentes</button>
+    </div>
+    <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
+    <form class="ai-compose" id="aiForm">
+      <textarea id="aiInput" rows="3" maxlength="1200" data-i18n-placeholder="ai.placeholder" placeholder="Ex.: deixe o site mais elegante, com fundo escuro e botões arredondados"></textarea>
+      <div class="ai-compose-actions"><small data-i18n="ai.help">Descreva alterações de design, textos, seções ou ordem.</small><button class="button primary" id="aiSend" type="submit" data-i18n="ai.send">Aplicar</button></div>
+    </form>
+  </aside>
+
+  <div class="preview-modal" id="previewModal">
+    <div class="preview-modal-head"><strong data-i18n="preview.mobile">Prévia mobile</strong><button class="button secondary compact" id="closePreview" type="button" data-i18n="actions.close">Fechar</button></div>
+    <div class="preview-frame-wrap"><iframe class="preview-frame" id="mobileFrame" title="Prévia mobile"></iframe></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="builder-assets/templates.js"></script>
+  <script src="builder-assets/renderer.js"></script>
+  <script src="builder-assets/builder.js"></script>
+</body>
+</html>

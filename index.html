@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Eternia Softwarehouse — sites, sistemas, automações e presença digital para empresas." />
+  <title>Eternia Softwarehouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <header class="header" id="inicio">
+    <a class="brand" href="#inicio" aria-label="Eternia Softwarehouse">
+      <img class="brand-logo" src="logo-eternia-web.png" alt="Eternia Software House" width="408" height="134">
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal" data-i18n-aria-label="nav.aria">
+      <a href="#solucoes" data-i18n="nav.solutions">Soluções</a>
+      <a href="#modelos" data-i18n="nav.models">Modelos</a>
+      <a href="builder.html" data-i18n="nav.builder">Criar site</a>
+      <a href="#processo" data-i18n="nav.process">Processo</a>
+      <a href="#planos" data-i18n="nav.plans">Planos</a>
+      <a class="nav-cta" href="#contato" data-i18n="nav.proposal">Solicitar proposta</a>
+    </nav>
+
+    <div class="header-tools">
+      <div class="language-switcher" role="group" aria-label="Selecionar idioma" data-i18n-aria-label="language.aria">
+        <button type="button" class="language-button active" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" class="language-button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="language-button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" data-i18n-aria-label="menu.open" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><i></i><span data-i18n="hero.eyebrow">Tecnologia para negócios que querem crescer</span></span>
+        <h1><span data-i18n="hero.titleBefore">Seu negócio online,</span> <span id="rotating-word">profissional</span> <span data-i18n="hero.titleAfter">e pronto para vender.</span></h1>
+        <p data-i18n="hero.description">Criamos sites, sistemas e automações modernas com foco em velocidade, clareza e resultado comercial.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#contato"><span data-i18n="hero.start">Começar meu projeto</span> <span>↗</span></a>
+          <a class="btn secondary" href="builder.html" data-i18n="hero.builder">Criar no Builder</a>
+        </div>
+        <div class="hero-proof">
+          <div><strong data-i18n="hero.proof1Title">5 dias úteis</strong><span data-i18n="hero.proof1Text">para a primeira versão</span></div>
+          <div><strong data-i18n="hero.proof2Title">100% responsivo</strong><span data-i18n="hero.proof2Text">mobile, tablet e desktop</span></div>
+          <div><strong data-i18n="hero.proof3Title">Suporte contínuo</strong><span data-i18n="hero.proof3Text">planos mensais flexíveis</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal delay-1">
+        <div class="browser-card floating-card">
+          <div class="browser-top"><span></span><span></span><span></span><div>eternia.com.br</div></div>
+          <div class="browser-content">
+            <div class="mini-sidebar">
+              <div class="mini-logo">E</div>
+              <span class="active"></span><span></span><span></span><span></span>
+            </div>
+            <div class="mini-main">
+              <div class="mini-header"><div><small data-i18n="dashboard.overview">Visão geral</small><strong data-i18n="dashboard.hello">Olá, Eternia</strong></div><button data-i18n="dashboard.newProject">+ Novo projeto</button></div>
+              <div class="mini-stats">
+                <article><span data-i18n="dashboard.activeProjects">Projetos ativos</span><strong>24</strong><em>+18%</em></article>
+                <article><span data-i18n="dashboard.newLeads">Novos leads</span><strong>186</strong><em>+32%</em></article>
+                <article><span data-i18n="dashboard.conversion">Conversão</span><strong>14,8%</strong><em>+6%</em></article>
+              </div>
+              <div class="mini-chart">
+                <div class="chart-head"><span data-i18n="dashboard.performance">Desempenho</span><small data-i18n="dashboard.last30">Últimos 30 dias</small></div>
+                <svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity=".28"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>
+                  <path d="M0,145 C70,128 88,150 145,104 C205,54 245,111 302,75 C360,39 408,82 462,45 C510,13 555,38 600,8 L600,180 L0,180 Z" fill="url(#area)"/>
+                  <path d="M0,145 C70,128 88,150 145,104 C205,54 245,111 302,75 C360,39 408,82 462,45 C510,13 555,38 600,8" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-chip chip-one"><span>⚡</span><div><strong>+42%</strong><small data-i18n="dashboard.moreConversions">mais conversões</small></div></div>
+        <div class="metric-chip chip-two"><span>●</span><div><strong data-i18n="dashboard.online">Online</strong><small data-i18n="dashboard.published">projeto publicado</small></div></div>
+      </div>
+    </section>
+
+    <section class="trust section-shell reveal">
+      <p data-i18n="trust.title">Soluções criadas para negócios locais e empresas em expansão</p>
+      <div class="trust-list"><span data-i18n="trust.bars">BARES</span><span data-i18n="trust.clinics">CLÍNICAS</span><span data-i18n="trust.barbers">BARBEARIAS</span><span data-i18n="trust.offices">ESCRITÓRIOS</span><span>E-COMMERCE</span><span>STARTUPS</span></div>
+    </section>
+
+    <section class="builder-callout section-shell reveal" id="builder">
+      <div class="builder-callout-copy">
+        <span class="eyebrow"><i></i><span data-i18n="builder.eyebrow">Eternia Builder</span></span>
+        <h2 data-i18n="builder.title">Monte sua página pelo navegador.</h2>
+        <p data-i18n="builder.description">Escolha um modelo, personalize textos, cores, imagens e serviços, acompanhe a prévia em tempo real e baixe o site pronto em um único arquivo.</p>
+        <div class="builder-callout-actions">
+          <a class="btn primary" href="builder.html"><span data-i18n="builder.start">Abrir o construtor</span><span>↗</span></a>
+          <span data-i18n="builder.note">Não é necessário editar código.</span>
+        </div>
+      </div>
+      <div class="builder-flow" aria-label="Etapas do construtor">
+        <article><span>01</span><div><strong data-i18n="builder.step1">Escolha o segmento</strong><small data-i18n="builder.step1Text">Bar, barbearia, clínica, estúdio e outros.</small></div></article>
+        <article><span>02</span><div><strong data-i18n="builder.step2">Personalize o conteúdo</strong><small data-i18n="builder.step2Text">Marca, cores, imagens, contatos e serviços.</small></div></article>
+        <article><span>03</span><div><strong data-i18n="builder.step3">Gere o site final</strong><small data-i18n="builder.step3Text">Baixe o HTML pronto para publicar.</small></div></article>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="solucoes">
+      <div class="section-heading reveal">
+        <span class="eyebrow"><i></i><span data-i18n="solutions.eyebrow">O que fazemos</span></span>
+        <h2 data-i18n="solutions.title">Soluções digitais que trabalham pelo seu negócio.</h2>
+        <p data-i18n="solutions.description">Estratégia, design e tecnologia reunidos em uma operação simples, rápida e escalável.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card reveal"><div class="icon">⌘</div><h3 data-i18n="services.websitesTitle">Sites profissionais</h3><p data-i18n="services.websitesText">Sites institucionais, landing pages e catálogos rápidos, responsivos e preparados para gerar contatos.</p><a href="#contato" data-i18n="services.learnMore">Conhecer solução →</a></article>
+        <article class="service-card reveal delay-1"><div class="icon">◫</div><h3 data-i18n="services.systemsTitle">Sistemas sob medida</h3><p data-i18n="services.systemsText">Painéis, portais, CRMs e aplicações web desenvolvidos para processos específicos da sua empresa.</p><a href="#contato" data-i18n="services.learnMore">Conhecer solução →</a></article>
+        <article class="service-card featured reveal delay-2"><div class="icon">✦</div><h3 data-i18n="services.aiTitle">Automação e IA</h3><p data-i18n="services.aiText">Automatize atendimento, leads, tarefas e rotinas para reduzir custos e ganhar produtividade.</p><a href="#contato" data-i18n="services.learnMore">Conhecer solução →</a></article>
+        <article class="service-card reveal"><div class="icon">↗</div><h3 data-i18n="services.adsTitle">Tráfego pago</h3><p data-i18n="services.adsText">Campanhas locais e digitais para transformar atenção em mensagens, agendamentos e vendas.</p><a href="#contato" data-i18n="services.learnMore">Conhecer solução →</a></article>
+        <article class="service-card reveal delay-1"><div class="icon">◎</div><h3 data-i18n="services.brandTitle">Identidade visual</h3><p data-i18n="services.brandText">Marcas, peças e interfaces consistentes para transmitir confiança em todos os pontos de contato.</p><a href="#contato" data-i18n="services.learnMore">Conhecer solução →</a></article>
+        <article class="service-card reveal delay-2"><div class="icon">▣</div><h3 data-i18n="services.supportTitle">Suporte recorrente</h3><p data-i18n="services.supportText">Hospedagem, backups, melhorias, conteúdo e acompanhamento para seu projeto continuar evoluindo.</p><a href="#contato" data-i18n="services.learnMore">Conhecer solução →</a></article>
+      </div>
+    </section>
+
+    <section class="showcase" id="modelos">
+      <div class="section-shell">
+        <div class="section-heading light reveal">
+          <span class="eyebrow"><i></i><span data-i18n="models.eyebrow">Modelos por segmento</span></span>
+          <h2 data-i18n="models.title">Uma base pronta. Uma identidade única.</h2>
+          <p data-i18n="models.description">Apresentamos modelos específicos para acelerar a entrega sem deixar seu negócio com aparência genérica.</p>
+        </div>
+        <div class="filter-row reveal" role="tablist" aria-label="Filtros de modelos" data-i18n-aria-label="models.filtersAria">
+          <button class="filter active" data-filter="todos" data-i18n="filters.all">Todos</button>
+          <button class="filter" data-filter="gastronomia" data-i18n="filters.food">Gastronomia</button>
+          <button class="filter" data-filter="servicos" data-i18n="filters.services">Serviços</button>
+          <button class="filter" data-filter="saude" data-i18n="filters.health">Saúde</button>
+          <button class="filter" data-filter="comercio" data-i18n="filters.retail">Comércio</button>
+        </div>
+        <div class="portfolio-grid" id="portfolio-grid">
+          <article class="portfolio-card" data-category="gastronomia"><div class="mock mock-restaurant"><div class="mock-nav"><b>Âmbar</b><span data-i18n="portfolio.restaurantNav">Menu • Reservas • Contato</span></div><div class="mock-copy"><small data-i18n="portfolio.restaurantLabel">COZINHA CONTEMPORÂNEA</small><strong data-i18n="portfolio.restaurantHero">Sabores que ficam na memória.</strong><button data-i18n="portfolio.restaurantButton">Ver cardápio</button></div></div><div class="portfolio-info"><div><span data-i18n="portfolio.restaurantCategory">Restaurante</span><h3 data-i18n="portfolio.restaurantTitle">Cardápio e reservas</h3></div><b>↗</b></div></article>
+          <article class="portfolio-card" data-category="servicos"><div class="mock mock-barber"><div class="mock-nav"><b>CLUB 84</b><span data-i18n="portfolio.barberNav">Serviços • Agenda</span></div><div class="mock-copy"><small data-i18n="portfolio.barberLabel">BARBEARIA PREMIUM</small><strong data-i18n="portfolio.barberHero">Seu estilo. Nossa assinatura.</strong><button data-i18n="portfolio.barberButton">Agendar horário</button></div></div><div class="portfolio-info"><div><span data-i18n="portfolio.barberCategory">Barbearia</span><h3 data-i18n="portfolio.barberTitle">Serviços e agendamento</h3></div><b>↗</b></div></article>
+          <article class="portfolio-card" data-category="saude"><div class="mock mock-clinic"><div class="mock-nav"><b>Vitta</b><span data-i18n="portfolio.clinicNav">Especialidades • Corpo clínico</span></div><div class="mock-copy"><small data-i18n="portfolio.clinicLabel">CLÍNICA INTEGRADA</small><strong data-i18n="portfolio.clinicHero">Cuidado humano, tecnologia precisa.</strong><button data-i18n="portfolio.clinicButton">Marcar consulta</button></div></div><div class="portfolio-info"><div><span data-i18n="portfolio.clinicCategory">Clínica</span><h3 data-i18n="portfolio.clinicTitle">Autoridade e agendamento</h3></div><b>↗</b></div></article>
+          <article class="portfolio-card" data-category="comercio"><div class="mock mock-store"><div class="mock-nav"><b>NORD</b><span data-i18n="portfolio.storeNav">Novidades • Coleções</span></div><div class="mock-copy"><small data-i18n="portfolio.storeLabel">NOVA COLEÇÃO</small><strong data-i18n="portfolio.storeHero">Design essencial para todos os dias.</strong><button data-i18n="portfolio.storeButton">Explorar catálogo</button></div></div><div class="portfolio-info"><div><span data-i18n="portfolio.storeCategory">Comércio</span><h3 data-i18n="portfolio.storeTitle">Catálogo digital</h3></div><b>↗</b></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-shell process" id="processo">
+      <div class="section-heading reveal"><span class="eyebrow"><i></i><span data-i18n="process.eyebrow">Processo simples</span></span><h2 data-i18n="process.title">Da ideia ao ar em quatro etapas.</h2><p data-i18n="process.description">Você acompanha tudo com clareza, prazos definidos e uma única rodada consolidada de ajustes.</p></div>
+      <div class="timeline">
+        <article class="reveal"><span>01</span><h3 data-i18n="process.step1Title">Diagnóstico</h3><p data-i18n="process.step1Text">Entendemos seu negócio, objetivo, público e escolhemos a melhor estrutura.</p></article>
+        <article class="reveal delay-1"><span>02</span><h3 data-i18n="process.step2Title">Conteúdo e design</h3><p data-i18n="process.step2Text">Organizamos textos, imagens e identidade em uma interface moderna e convincente.</p></article>
+        <article class="reveal delay-2"><span>03</span><h3 data-i18n="process.step3Title">Desenvolvimento</h3><p data-i18n="process.step3Text">Construímos, testamos desempenho, formulários, versão mobile e integrações.</p></article>
+        <article class="reveal delay-3"><span>04</span><h3 data-i18n="process.step4Title">Publicação</h3><p data-i18n="process.step4Text">Seu projeto entra no ar com domínio, SSL, métricas e suporte para continuar crescendo.</p></article>
+      </div>
+    </section>
+
+    <section class="section section-shell" id="planos">
+      <div class="section-heading centered reveal"><span class="eyebrow"><i></i><span data-i18n="pricing.eyebrow">Investimento previsível</span></span><h2 data-i18n="pricing.title">Planos para cada fase do negócio.</h2><p data-i18n="pricing.description">Implantação a partir de R$ 3.000. Serviços adicionais e projetos personalizados são orçados separadamente.</p></div>
+      <div class="pricing-grid">
+        <article class="price-card reveal"><div class="price-top"><span data-i18n="pricing.baseName">Base</span><p data-i18n="pricing.baseText">Presença digital profissional com manutenção básica.</p></div><div class="price"><small>R$</small><strong>500</strong><span data-i18n="pricing.perMonth">/mês</span></div><ul><li data-i18n="pricing.base2">1 alteração simples por mês</li><li data-i18n="pricing.base3">Relatório trimestral</li><li data-i18n="pricing.base4">Suporte comercial</li><li data-i18n="pricing.base5">SEO local inicial</li></ul><a href="#contato" class="btn secondary full" data-i18n="pricing.chooseBase">Escolher Base</a></article>
+        <article class="price-card popular reveal delay-1"><div class="popular-tag" data-i18n="pricing.popular">Mais escolhido</div><div class="price-top"><span data-i18n="pricing.proName">Profissional</span><p data-i18n="pricing.proText">Mais agilidade, desempenho e acompanhamento.</p></div><div class="price"><small>R$</small><strong>750</strong><span data-i18n="pricing.perMonth">/mês</span></div><ul><li data-i18n="pricing.pro1">Hospedagem, SSL e backups</li><li data-i18n="pricing.pro2">Até 4 alterações por mês</li><li data-i18n="pricing.pro3">Relatório mensal</li><li data-i18n="pricing.pro4">Suporte prioritário</li><li data-i18n="pricing.pro5">SEO local e melhorias</li><li data-i18n="pricing.pro6">Integrações simples</li></ul><a href="#contato" class="btn primary full" data-i18n="pricing.choosePro">Escolher Profissional</a></article>
+        <article class="price-card reveal delay-2"><div class="price-top"><span data-i18n="pricing.customName">Sob medida</span><p data-i18n="pricing.customText">Para sistemas, e-commerce, automações e projetos especiais.</p></div><div class="price custom"><strong data-i18n="pricing.customPrice">Personalizado</strong></div><ul><li data-i18n="pricing.custom1">Escopo e arquitetura próprios</li><li data-i18n="pricing.custom2">Integrações avançadas</li><li data-i18n="pricing.custom3">Painel administrativo</li><li data-i18n="pricing.custom4">Automação de processos</li><li data-i18n="pricing.custom5">Suporte e SLA personalizados</li></ul><a href="#contato" class="btn secondary full" data-i18n="pricing.requestQuote">Solicitar orçamento</a></article>
+      </div>
+    </section>
+
+    <section class="cta section-shell reveal" id="contato">
+      <div><span class="eyebrow light-label"><i></i><span data-i18n="contact.eyebrow">Vamos construir algo relevante</span></span><h2 data-i18n="contact.title">Sua próxima fase começa com uma presença digital melhor.</h2><p data-i18n="contact.description">Conte brevemente o que sua empresa precisa e receba uma proposta objetiva.</p></div>
+      <form class="contact-form" id="contact-form">
+        <div class="form-grid">
+          <label><span data-i18n="contact.nameLabel">Seu nome</span><input required name="nome" placeholder="Como podemos chamar você?" data-i18n-placeholder="contact.namePlaceholder"></label>
+          <label><span>WhatsApp</span><input required name="whatsapp" placeholder="(45) 99999-9999"></label>
+        </div>
+        <label><span data-i18n="contact.companyLabel">Empresa ou segmento</span><input required name="empresa" placeholder="Ex.: restaurante, clínica, escritório..." data-i18n-placeholder="contact.companyPlaceholder"></label>
+        <label><span data-i18n="contact.needLabel">O que você precisa?</span><select name="servico"><option data-i18n="contact.optionWebsite">Site profissional</option><option data-i18n="contact.optionMenu">Cardápio digital</option><option data-i18n="contact.optionAds">Tráfego pago</option><option data-i18n="contact.optionSystem">Sistema personalizado</option><option data-i18n="contact.optionAI">Automação e IA</option><option data-i18n="contact.optionOther">Outro projeto</option></select></label>
+        <button class="btn white full" type="submit"><span data-i18n="contact.submit">Solicitar proposta</span> <span>↗</span></button>
+        <small id="form-message" data-i18n="contact.responseTime">Resposta em até 1 dia útil.</small>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer section-shell">
+    <div class="footer-brand"><a class="brand" href="#inicio" aria-label="Eternia Softwarehouse"><img class="brand-logo" src="logo-eternia-web.png" alt="Eternia Software House" width="408" height="134"></a><p data-i18n="footer.tagline">Tecnologia clara, moderna e útil para empresas que querem crescer.</p></div>
+    <div><strong data-i18n="footer.navigation">Navegação</strong><a href="#solucoes" data-i18n="nav.solutions">Soluções</a><a href="#modelos" data-i18n="nav.models">Modelos</a><a href="#planos" data-i18n="nav.plans">Planos</a></div>
+    <div><strong data-i18n="footer.contact">Contato</strong><a href="mailto:contato@eternia.com.br">contato@eternia.com.br</a><a href="#contato">WhatsApp</a><span>Toledo — Paraná</span></div>
+    <div class="footer-bottom"><span>© 2026 Eternia Softwarehouse.</span><span data-i18n="footer.legal">Privacidade • Termos</span></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
